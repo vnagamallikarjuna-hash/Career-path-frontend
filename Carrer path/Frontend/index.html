@@ -1,0 +1,897 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="CareerPath helps students discover careers, analyze skills and build personalized learning roadmaps.">
+
+    <title>CareerPath | Smart Career Guidance</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- ================= NAVIGATION ================= -->
+
+<header class="navbar">
+
+    <a href="#home" class="logo">
+        Career<span>Path.</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#careers">Careers</a>
+        <a href="#assessment">Assessment</a>
+        <a href="#roadmap">Roadmap</a>
+    </nav>
+
+    <div class="nav-actions">
+        <button id="themeButton" class="theme-btn" aria-label="Toggle theme">
+            ☀️
+        </button>
+
+        <button class="profile-btn" onclick="openProfile()">
+            My Profile
+        </button>
+
+        <button class="menu-btn" id="menuButton" aria-label="Open menu">
+            ☰
+        </button>
+    </div>
+
+</header>
+
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <span class="eyebrow">
+            ✦ SMART CAREER GUIDANCE PLATFORM
+        </span>
+
+        <h1>
+            Your Future.<br>
+            Your Skills.<br>
+            <span>Your Career.</span>
+        </h1>
+
+        <p>
+            Discover your strengths, explore career opportunities,
+            identify skill gaps and create a personalized learning
+            roadmap to achieve your dream career.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#assessment" class="btn btn-primary">
+                Start Career Test →
+            </a>
+
+            <a href="#careers" class="btn btn-outline">
+                Explore Careers
+            </a>
+
+        </div>
+
+        <div class="hero-stats">
+
+            <div>
+                <h3>10+</h3>
+                <p>Career Options</p>
+            </div>
+
+            <div>
+                <h3>10</h3>
+                <p>Assessment Questions</p>
+            </div>
+
+            <div>
+                <h3>5</h3>
+                <p>Learning Stages</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-visual">
+
+        <div class="glow-circle"></div>
+
+        <div class="hero-center">
+            🚀
+        </div>
+
+        <div class="floating-card floating-one">
+            <span>🎯</span>
+            <div>
+                <strong>Career Match</strong>
+                <small>Find your direction</small>
+            </div>
+        </div>
+
+        <div class="floating-card floating-two">
+            <span>📈</span>
+            <div>
+                <strong>Skill Growth</strong>
+                <small>Track your progress</small>
+            </div>
+        </div>
+
+        <div class="floating-card floating-three">
+            <span>💡</span>
+            <div>
+                <strong>Future Ready</strong>
+                <small>Build your potential</small>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= DASHBOARD ================= -->
+
+<section class="section" id="dashboard">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">YOUR PERSONAL SPACE</span>
+
+        <h2>Student Dashboard</h2>
+
+        <p>Monitor your career development journey.</p>
+
+    </div>
+
+    <div class="welcome-card">
+
+        <div>
+            <span class="small-text">WELCOME BACK</span>
+
+            <h2 id="welcomeName">Student 👋</h2>
+
+            <p id="welcomeEducation">
+                Create your profile to personalize your dashboard.
+            </p>
+        </div>
+
+        <button class="btn btn-primary" onclick="openProfile()">
+            Edit Profile
+        </button>
+
+    </div>
+
+
+    <div class="dashboard-grid">
+
+        <div class="dashboard-card">
+
+            <div class="dashboard-icon">🎯</div>
+
+            <p>Career Assessment</p>
+
+            <h2 id="dashboardCareer">Not completed</h2>
+
+            <small>Your suggested career</small>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+            <div class="dashboard-icon">📚</div>
+
+            <p>Learning Progress</p>
+
+            <h2 id="dashboardProgress">0%</h2>
+
+            <small>Roadmap completion</small>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+            <div class="dashboard-icon">⭐</div>
+
+            <p>Saved Careers</p>
+
+            <h2 id="dashboardSaved">0</h2>
+
+            <small>Favorite career options</small>
+
+        </div>
+
+
+        <div class="dashboard-card">
+
+            <div class="dashboard-icon">💻</div>
+
+            <p>Known Skills</p>
+
+            <h2 id="dashboardSkills">0</h2>
+
+            <small>Skills selected by you</small>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PROFILE SECTION ================= -->
+
+<section class="section alternate" id="profile">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">STUDENT INFORMATION</span>
+
+        <h2>Create Your Profile</h2>
+
+        <p>Enter your details to personalize CareerPath.</p>
+
+    </div>
+
+
+    <form class="form-card" id="profileForm">
+
+        <div class="form-grid">
+
+            <div>
+                <label for="studentName">Full Name *</label>
+                <input type="text" id="studentName"
+                    placeholder="Enter your name" required>
+            </div>
+
+            <div>
+                <label for="studentEmail">Email Address *</label>
+                <input type="email" id="studentEmail"
+                    placeholder="Enter email" required>
+            </div>
+
+            <div>
+                <label for="education">Education *</label>
+
+                <select id="education" required>
+                    <option value="">Select education</option>
+                    <option>B.Tech</option>
+                    <option>B.E.</option>
+                    <option>B.Sc</option>
+                    <option>BCA</option>
+                    <option>BBA</option>
+                    <option>Degree</option>
+                    <option>Intermediate</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="department">Department</label>
+
+                <input type="text" id="department"
+                    placeholder="Computer Science">
+            </div>
+
+            <div>
+                <label for="studyYear">Current Year</label>
+
+                <select id="studyYear">
+                    <option value="">Select year</option>
+                    <option>First Year</option>
+                    <option>Second Year</option>
+                    <option>Third Year</option>
+                    <option>Fourth Year</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="studentInterest">Main Interest</label>
+
+                <select id="studentInterest">
+                    <option value="">Select interest</option>
+                    <option>Technology</option>
+                    <option>Design</option>
+                    <option>Business</option>
+                    <option>Science</option>
+                    <option>Communication</option>
+                    <option>Data and Analytics</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button class="btn btn-primary full-width" type="submit">
+            Save Student Profile
+        </button>
+
+        <p id="profileMessage" class="success-message"></p>
+
+    </form>
+
+</section>
+
+
+<!-- ================= CAREER EXPLORER ================= -->
+
+<section class="section" id="careers">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">EXPLORE OPPORTUNITIES</span>
+
+        <h2>Explore Your Career</h2>
+
+        <p>Discover different career opportunities and their required skills.</p>
+
+    </div>
+
+
+    <div class="career-toolbar">
+
+        <input type="search" id="careerSearch"
+            placeholder="Search career...">
+
+        <select id="careerCategory">
+            <option value="all">All Categories</option>
+            <option value="technology">Technology</option>
+            <option value="design">Design</option>
+            <option value="business">Business</option>
+            <option value="science">Science</option>
+        </select>
+
+    </div>
+
+
+    <div class="career-grid" id="careerGrid">
+
+        <article class="career-card" data-category="technology">
+
+            <div class="career-top">
+                <span class="career-icon">💻</span>
+                <button class="save-btn" data-career="Web Developer"
+                    aria-label="Save Web Developer">☆</button>
+            </div>
+
+            <h3>Web Developer</h3>
+
+            <p>Build websites and interactive web applications.</p>
+
+            <div class="skill-tags">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+            </div>
+
+            <button class="text-btn" onclick="showCareer('web')">
+                Explore Career →
+            </button>
+
+        </article>
+
+
+        <article class="career-card" data-category="technology">
+
+            <div class="career-top">
+                <span class="career-icon">⚙️</span>
+                <button class="save-btn" data-career="Software Developer"
+                    aria-label="Save Software Developer">☆</button>
+            </div>
+
+            <h3>Software Developer</h3>
+
+            <p>Design and develop software applications.</p>
+
+            <div class="skill-tags">
+                <span>Java</span>
+                <span>Python</span>
+                <span>SQL</span>
+            </div>
+
+            <button class="text-btn" onclick="showCareer('software')">
+                Explore Career →
+            </button>
+
+        </article>
+
+
+        <article class="career-card" data-category="technology">
+
+            <div class="career-top">
+                <span class="career-icon">📊</span>
+                <button class="save-btn" data-career="Data Analyst"
+                    aria-label="Save Data Analyst">☆</button>
+            </div>
+
+            <h3>Data Analyst</h3>
+
+            <p>Analyze information and discover useful insights.</p>
+
+            <div class="skill-tags">
+                <span>Python</span>
+                <span>SQL</span>
+                <span>Excel</span>
+            </div>
+
+            <button class="text-btn" onclick="showCareer('data')">
+                Explore Career →
+            </button>
+
+        </article>
+
+
+        <article class="career-card" data-category="design">
+
+            <div class="career-top">
+                <span class="career-icon">🎨</span>
+                <button class="save-btn" data-career="UI UX Designer"
+                    aria-label="Save UI UX Designer">☆</button>
+            </div>
+
+            <h3>UI/UX Designer</h3>
+
+            <p>Create attractive and user-friendly interfaces.</p>
+
+            <div class="skill-tags">
+                <span>Figma</span>
+                <span>Design</span>
+                <span>Research</span>
+            </div>
+
+            <button class="text-btn" onclick="showCareer('ui')">
+                Explore Career →
+            </button>
+
+        </article>
+
+
+        <article class="career-card" data-category="technology">
+
+            <div class="career-top">
+                <span class="career-icon">🤖</span>
+                <button class="save-btn" data-career="AI Developer"
+                    aria-label="Save AI Developer">☆</button>
+            </div>
+
+            <h3>AI Developer</h3>
+
+            <p>Develop intelligent applications and AI solutions.</p>
+
+            <div class="skill-tags">
+                <span>Python</span>
+                <span>Maths</span>
+                <span>AI</span>
+            </div>
+
+            <button class="text-btn" onclick="showCareer('ai')">
+                Explore Career →
+            </button>
+
+        </article>
+
+
+        <article class="career-card" data-category="business">
+
+            <div class="career-top">
+                <span class="career-icon">📈</span>
+                <button class="save-btn" data-career="Digital Marketer"
+                    aria-label="Save Digital Marketer">☆</button>
+            </div>
+
+            <h3>Digital Marketer</h3>
+
+            <p>Promote products and brands through digital channels.</p>
+
+            <div class="skill-tags">
+                <span>SEO</span>
+                <span>Content</span>
+                <span>Analytics</span>
+            </div>
+
+            <button class="text-btn" onclick="showCareer('marketing')">
+                Explore Career →
+            </button>
+
+        </article>
+
+
+        <article class="career-card" data-category="business">
+
+            <div class="career-top">
+                <span class="career-icon">💼</span>
+                <button class="save-btn" data-career="Business Analyst"
+                    aria-label="Save Business Analyst">☆</button>
+            </div>
+
+            <h3>Business Analyst</h3>
+
+            <p>Study business needs and improve processes.</p>
+
+            <div class="skill-tags">
+                <span>Excel</span>
+                <span>SQL</span>
+                <span>Analysis</span>
+            </div>
+
+            <button class="text-btn" onclick="showCareer('business')">
+                Explore Career →
+            </button>
+
+        </article>
+
+
+        <article class="career-card" data-category="science">
+
+            <div class="career-top">
+                <span class="career-icon">🔬</span>
+                <button class="save-btn" data-career="Research Scientist"
+                    aria-label="Save Research Scientist">☆</button>
+            </div>
+
+            <h3>Research Scientist</h3>
+
+            <p>Explore scientific questions through research.</p>
+
+            <div class="skill-tags">
+                <span>Research</span>
+                <span>Analysis</span>
+                <span>Science</span>
+            </div>
+
+            <button class="text-btn" onclick="showCareer('research')">
+                Explore Career →
+            </button>
+
+        </article>
+
+
+        <article class="career-card" data-category="design">
+
+            <div class="career-top">
+                <span class="career-icon">📱</span>
+                <button class="save-btn" data-career="Mobile App Designer"
+                    aria-label="Save Mobile App Designer">☆</button>
+            </div>
+
+            <h3>Mobile App Designer</h3>
+
+            <p>Design engaging mobile application experiences.</p>
+
+            <div class="skill-tags">
+                <span>Figma</span>
+                <span>UI</span>
+                <span>UX</span>
+            </div>
+
+            <button class="text-btn" onclick="showCareer('mobile')">
+                Explore Career →
+            </button>
+
+        </article>
+
+
+        <article class="career-card" data-category="technology">
+
+            <div class="career-top">
+                <span class="career-icon">🔐</span>
+                <button class="save-btn" data-career="Cybersecurity Analyst"
+                    aria-label="Save Cybersecurity Analyst">☆</button>
+            </div>
+
+            <h3>Cybersecurity Analyst</h3>
+
+            <p>Help protect systems, applications and information.</p>
+
+            <div class="skill-tags">
+                <span>Networking</span>
+                <span>Security</span>
+                <span>Linux</span>
+            </div>
+
+            <button class="text-btn" onclick="showCareer('cyber')">
+                Explore Career →
+            </button>
+
+        </article>
+
+    </div>
+
+    <div id="careerDetail" class="detail-box" hidden></div>
+
+</section>
+
+
+<!-- ================= ASSESSMENT ================= -->
+
+<section class="section alternate" id="assessment">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">DISCOVER YOUR STRENGTHS</span>
+
+        <h2>Career Assessment Test</h2>
+
+        <p>Answer 10 questions and discover your strongest career category.</p>
+
+    </div>
+
+
+    <div class="quiz-card">
+
+        <div class="quiz-header">
+
+            <span id="questionCounter">Question 1 of 10</span>
+
+            <span id="quizPercentage">10%</span>
+
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="quizProgress"></div>
+        </div>
+
+        <h3 id="questionText">Loading question...</h3>
+
+        <div id="answerOptions" class="answer-list"></div>
+
+        <div class="quiz-actions">
+
+            <button class="btn btn-outline" id="previousQuestion">
+                ← Previous
+            </button>
+
+            <button class="btn btn-primary" id="nextQuestion">
+                Next →
+            </button>
+
+        </div>
+
+        <div id="quizResult" class="result-box" hidden></div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SKILL ANALYZER ================= -->
+
+<section class="section" id="analyzer">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">UNDERSTAND YOUR SKILLS</span>
+
+        <h2>Career Gap Analyzer</h2>
+
+        <p>Compare your current skills with the skills required for your dream career.</p>
+
+    </div>
+
+
+    <div class="analyzer-card">
+
+        <label for="dreamCareer">Select Your Dream Career</label>
+
+        <select id="dreamCareer">
+            <option value="">Choose your career</option>
+            <option value="web">Web Developer</option>
+            <option value="software">Software Developer</option>
+            <option value="data">Data Analyst</option>
+            <option value="ui">UI/UX Designer</option>
+            <option value="ai">AI Developer</option>
+            <option value="marketing">Digital Marketer</option>
+            <option value="business">Business Analyst</option>
+            <option value="research">Research Scientist</option>
+            <option value="mobile">Mobile App Designer</option>
+            <option value="cyber">Cybersecurity Analyst</option>
+        </select>
+
+        <h3>Select your existing skills</h3>
+
+        <div id="skillOptions" class="skill-options"></div>
+
+        <button class="btn btn-primary full-width" id="analyzeButton">
+            Analyze My Skills →
+        </button>
+
+        <div id="analysisResult" class="result-box" hidden></div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ROADMAP ================= -->
+
+<section class="section alternate" id="roadmap">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">YOUR PERSONALIZED JOURNEY</span>
+
+        <h2>Learning Roadmap</h2>
+
+        <p>Follow your learning stages and complete your milestones.</p>
+
+    </div>
+
+
+    <div class="roadmap-card">
+
+        <div class="roadmap-heading">
+            <div>
+                <h3 id="roadmapTitle">Your Career Learning Journey</h3>
+                <p id="roadmapSubtitle">Complete each stage to track your progress.</p>
+            </div>
+
+            <span class="roadmap-badge" id="roadmapPercent">0%</span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="roadmapProgress"></div>
+        </div>
+
+        <div id="roadmapSteps"></div>
+
+        <button class="btn btn-outline" id="resetRoadmap">
+            Reset Progress
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SAVED CAREERS ================= -->
+
+<section class="section" id="saved">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">YOUR FAVORITES</span>
+
+        <h2>Saved Careers</h2>
+
+        <p>Your favorite career opportunities in one place.</p>
+
+    </div>
+
+    <div id="savedCareers" class="saved-list">
+        <p>No careers saved yet. Explore careers and click ☆ to save them.</p>
+    </div>
+
+</section>
+
+
+<!-- ================= RESUME BUILDER ================= -->
+
+<section class="section alternate" id="resume">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">CREATE YOUR PROFESSIONAL IDENTITY</span>
+
+        <h2>Student Resume Builder</h2>
+
+        <p>Create a basic resume using your student details.</p>
+
+    </div>
+
+
+    <div class="resume-card">
+
+        <div class="form-grid">
+
+            <div>
+                <label for="resumeName">Full Name</label>
+                <input id="resumeName" placeholder="Your name">
+            </div>
+
+            <div>
+                <label for="resumeEmail">Email</label>
+                <input id="resumeEmail" type="email" placeholder="Email">
+            </div>
+
+            <div>
+                <label for="resumePhone">Phone</label>
+                <input id="resumePhone" placeholder="Phone number">
+            </div>
+
+            <div>
+                <label for="resumeEducation">Education</label>
+                <input id="resumeEducation" placeholder="Your education">
+            </div>
+
+        </div>
+
+        <label for="resumeSkills">Technical Skills</label>
+        <textarea id="resumeSkills" placeholder="HTML, CSS, JavaScript..."></textarea>
+
+        <label for="resumeProjects">Projects</label>
+        <textarea id="resumeProjects" placeholder="Enter your project details"></textarea>
+
+        <label for="resumeObjective">Career Objective</label>
+        <textarea id="resumeObjective" placeholder="Write your career objective"></textarea>
+
+        <button class="btn btn-primary full-width" id="generateResume">
+            Generate My Resume
+        </button>
+
+        <div id="resumeOutput" class="resume-output" hidden></div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+    <a href="#home" class="logo">
+        Career<span>Path.</span>
+    </a>
+
+    <p>Discover your skills. Build your future.</p>
+
+    <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#careers">Careers</a>
+        <a href="#assessment">Assessment</a>
+        <a href="#roadmap">Roadmap</a>
+    </div>
+
+    <p class="copyright">
+        © 2026 CareerPath. College Frontend Project.
+    </p>
+
+</footer>
+
+
+<!-- ================= PROFILE MODAL ================= -->
+
+<div class="modal" id="profileModal" hidden>
+
+    <div class="modal-content">
+
+        <button class="modal-close" onclick="closeProfile()">
+            ✕
+        </button>
+
+        <h2>My Student Profile</h2>
+
+        <div id="modalProfileDetails"></div>
+
+        <button class="btn btn-primary full-width"
+            onclick="closeProfile()">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- JavaScript -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
